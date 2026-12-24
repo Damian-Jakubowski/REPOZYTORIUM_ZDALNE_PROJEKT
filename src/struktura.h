@@ -1,0 +1,31 @@
+/* INCLUDE GUARD */ 
+
+#ifndef STRUKTURA_H
+#define STRUKTURA_H
+
+/* NAGŁÓWKI BIBLIOTEKI STANDARDOWEJ */ 
+
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+#include<stdbool.h>
+#include<time.h>
+
+/* STAŁE TECHNICZNE */
+
+#define MINIMALNY_PROCENT_NALADOWANIA_AKUMULATORA 0
+#define MAKSYMALNY_PROCENT_NALADOWANIA_AKUMULATORA 100
+
+/* POJEDYNZY WĘZEŁ LISTY JEDNOKIERUNKOWEJ */ 
+
+typedef struct proba
+{
+    int numer_proby; /* UNIKALNY NUMER IDENTYFIKACJI PRÓBY */
+    char nazwa_lazika[61]; /* NAZWA ŁAŹIKA 60 ZNAKOW + ZNAK KOŃCA NAPISU */
+    char nazwa_odcinka_testowego[81]; /* NAZWA ODCINKA TESTOWEGO 80 ZNAKÓW + ZNAK KOŃCA NAPISU */
+    int *pomiary; /* WSKAŹNIK NA DYNAMICZNĄ TABLICĘ Z POMIARAMI */
+    int liczba_pomiarow; /* ILOŚĆ POMIARÓW W DYNAMICZNEJ TABLICY */
+    struct proba *next; /* WSKAŹNIK NA KOLEJNY ELEMENT LISTY JEDNOKIERUNKOWEJ */
+}proba;
+
+#endif
