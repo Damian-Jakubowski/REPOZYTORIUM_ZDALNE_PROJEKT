@@ -1,6 +1,7 @@
 #include "pomocnicze.h"
 #include "wyswietlanie.h"
 #include "dodawanie.h"
+#include "wyszukiwanie.h"
 
 /*----------DEFINICJA STRUKTURY-----------*/
 
@@ -16,6 +17,10 @@
 
 
 /*-----------------FUNCKJA DODAWANIE----------------*/
+
+
+
+/*-----------------FUNCKJA WYSZUKIWANIE----------------*/
 
 
 
@@ -42,6 +47,7 @@ int main()
         wyswietl_dziennik(dziennik_prob,liczba_prob_w_dzienniku);
             break;
         case 3:
+        wyszukaj_po_numerze_proby(dziennik_prob);
             break;
         case 4:
             break;
@@ -75,8 +81,8 @@ int main()
 /*-----------------FUNKCJE WYSWIETLAJACE---------------------*/
 
 
-
 /*-----------------FUNCKJA DODAWANIE----------------*/
 
 
+/*-----------------FUNCKJA WYSZUKIWANIE----------------*/
 

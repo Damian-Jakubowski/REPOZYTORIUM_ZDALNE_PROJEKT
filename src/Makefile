@@ -1,7 +1,7 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -std=c11
 
-OBJS = main.o pomocnicze.o wyswietlanie.o dodawanie.o
+OBJS = main.o pomocnicze.o wyswietlanie.o dodawanie.o wyszukiwanie.o
 
 all: dziennik.exe
 
@@ -19,6 +19,9 @@ wyswietlanie.o: wyswietlanie.c wyswietlanie.h struktura.h pomocnicze.h
 
 dodawanie.o: dodawanie.c dodawanie.h struktura.h pomocnicze.h
 	$(CC) $(CFLAGS) -c dodawanie.c 
+
+wyszukiwanie.o: wyszukiwanie.c wyszukiwanie.h struktura.h pomocnicze.h
+	$(CC) $(CFLAGS) -c wyszukiwanie.c 	
 
 run: dziennik.exe
 	.\dziennik.exe

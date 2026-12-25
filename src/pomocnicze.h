@@ -20,4 +20,10 @@ bool czy_dziennik_jest_pusty(const wezel* dziennik);
 
 int sprawdzenie_poprawnego_wczytania_wartosci(int poprawnawartosc);
 
+/* POBIERA OD UŻYTKOWNIKA DODATNIA LICZBE CAŁKOWITA I ZWRACA JĄ. PILNUJE CZY PODANA WARTOSC JEST LICZBA 
+I PONAWIA PRÓBĘ WCZYTANIA NUMERU W PRZYPADKU GDY UŻYTKOWNIK PODA LITERĘ LUB CIĄG ZNAKÓW ORAZ GDY PODANA LICZBA 
+JEST MNIEJSZA OD 1 */
+
+int pobranie_numeru_proby(void);
+
 #endif
