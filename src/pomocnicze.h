@@ -10,11 +10,11 @@ void czyszczenie_bufora(void);
 
 /* ZWALNIA LISTE KIERUNKOWĄ I ZWRACA WSKAŹNIK HEAD = NULL */
 
-proba* zwolnij_dziennik(proba* dziennik);
+wezel* zwolnij_dziennik(wezel* dziennik);
 
 /* SPRAWDZA CZY WSKAŹNIK HEAD JEST NULL JEŚLI TAK ZWRACA TRUE */
 
-bool czy_dziennik_jest_pusty(const proba* dziennik);
+bool czy_dziennik_jest_pusty(const wezel* dziennik);
 
 /* SPRAWDZA WYNIK JAKI ZWRACA FUNKCJA SCANF I NA TEJ PODSTAWIE ZWRACA 1 LUB 0 */
 

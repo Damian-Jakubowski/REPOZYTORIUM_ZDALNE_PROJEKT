@@ -1,6 +1,6 @@
-#include"pomocnicze.h"
+#include "pomocnicze.h"
 
-bool czy_dziennik_jest_pusty(const proba* dziennik)
+bool czy_dziennik_jest_pusty(const wezel* dziennik)
 {
     if (dziennik == NULL)
     {
@@ -9,12 +9,12 @@ bool czy_dziennik_jest_pusty(const proba* dziennik)
     return false;
 }
 
-proba* zwolnij_dziennik(proba* dziennik)
+wezel* zwolnij_dziennik(wezel* dziennik)
 {
-    proba* adres_elementu_listy = dziennik;
+    wezel* adres_elementu_listy = dziennik;
     while(adres_elementu_listy != NULL)
     {
-        proba* adres_nastepnego_elementu_listy = adres_elementu_listy->next;
+        wezel* adres_nastepnego_elementu_listy = adres_elementu_listy->next;
         free(adres_elementu_listy);
         adres_elementu_listy = adres_nastepnego_elementu_listy;
     }

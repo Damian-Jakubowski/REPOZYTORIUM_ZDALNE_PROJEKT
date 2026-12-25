@@ -64,21 +64,21 @@ void pobranie_nazwy_odcinka_testowego(char *nazwa_odcinka)
     } while (1);
 }
 
-proba* dodawanie_proby(proba* dziennik)
+wezel* dodawanie_proby(wezel* dziennik,int* liczba_prob)
 {
-    proba* nowa_proba = malloc(sizeof(proba));
+    wezel* nowa_proba = malloc(sizeof(wezel));
     if(nowa_proba == NULL)
     {
-        perror("Blad alokacji pamieci!");
+        printf("\nBlad alokacji pamieci!\n");
         return dziennik;
     }
     int id = 1;
     if(!czy_dziennik_jest_pusty(dziennik))
     {
-        proba* element_listy = NULL;
+        wezel* element_listy = NULL;
         for(element_listy = dziennik;element_listy != NULL;element_listy = element_listy->next)
         {
-            if(element_listy->numer_proby == id)
+            if(element_listy->dane_proby.numer_proby == id)
             {
                 id++;
                 continue;
@@ -86,23 +86,61 @@ proba* dodawanie_proby(proba* dziennik)
             break;
         }
     }
-    nowa_proba->numer_proby = id;
-    pobranie_nazwy_lazika(nowa_proba->nazwa_lazika);
-    pobranie_nazwy_odcinka_testowego(nowa_proba->nazwa_odcinka_testowego);
-    nowa_proba->pomiary = NULL;
-    nowa_proba->liczba_pomiarow = 0;
+    nowa_proba->dane_proby.numer_proby = id;
+    pobranie_nazwy_lazika(nowa_proba->dane_proby.nazwa_lazika);
+    pobranie_nazwy_odcinka_testowego(nowa_proba->dane_proby.nazwa_odcinka_testowego);
+    nowa_proba->dane_proby.pomiary = NULL;
+    nowa_proba->dane_proby.liczba_pomiarow = 0;
     nowa_proba->next = NULL;
+    *liczba_prob += 1;
     if(czy_dziennik_jest_pusty(dziennik))
     {
-        printf("\nPomyslnie dodano nowa probe i przydzielono jej numer id: %d\n",nowa_proba->numer_proby);
+        printf("\nPomyslnie dodano nowa probe i przydzielono jej numer id: %d\n",nowa_proba->dane_proby.numer_proby);
         return nowa_proba;
     }
-    proba* element_listy = NULL;
+    wezel* element_listy = NULL;
     for(element_listy = dziennik;element_listy->next != NULL;element_listy = element_listy->next)
     {
         continue;
     }
-    printf("\nPomyslnie dodano nowa probe i przydzielono jej numer id: %d\n",nowa_proba->numer_proby);
     element_listy->next = nowa_proba;
+    printf("\nPomyslnie dodano nowa probe i przydzielono jej numer id: %d\n",nowa_proba->dane_proby.numer_proby);
     return dziennik;
-}  
+} 
+
+int wyswietl_dziennik(wezel* dziennik,int liczba_prob)
+{
+    if(czy_dziennik_jest_pusty(dziennik))
+        {
+            printf("\nOperacja nieudana - dziennik prob jest pusty!\n");
+            return 0;
+        }
+    wezel* element_listy = NULL;
+    printf("\n==============================DZIENNIK PROB==============================");
+    for(element_listy = dziennik;element_listy != NULL;element_listy = element_listy->next)
+        {
+            printf("\n-------------------------------------------------------------------------\n\n");
+            printf("Numer proby: %d\n",element_listy->dane_proby.numer_proby);
+            printf("Nazwa lazika: %s\n",element_listy->dane_proby.nazwa_lazika);
+            printf("Nazwa odcinka testowego: %s\n",element_listy->dane_proby.nazwa_odcinka_testowego);
+            if (element_listy->dane_proby.liczba_pomiarow == 0)
+            {
+                printf("Pomiary: BRAK\n");
+                printf("\n-------------------------------------------------------------------------");
+            }
+            else
+            {
+                printf("Pomiary: ");
+                for(int i = 0;i < element_listy->dane_proby.liczba_pomiarow; i++)
+                {
+                    printf("%d",element_listy->dane_proby.pomiary[i]);
+                }
+                printf("\n");
+                printf("Liczba pomiarow: %d\n",element_listy->dane_proby.liczba_pomiarow);
+                printf("\n-------------------------------------------------------------------------");
+            }
+        }
+        printf("\nLACZNA LICZBA PROB: %d",liczba_prob);
+        printf("\n=========================================================================\n");
+    return 1;
+}

@@ -34,7 +34,7 @@ int wybor_operacji_menu(void)
         {
             if(operacja < 1 || operacja > 8)
             {
-                printf("\nWprowadzono wartosc spoza zakresu 1-6!\n");
+                printf("\nWprowadzono wartosc spoza zakresu 1-8!\n");
                 czyszczenie_bufora();
             }
             else

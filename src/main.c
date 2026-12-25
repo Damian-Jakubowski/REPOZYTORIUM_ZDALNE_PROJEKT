@@ -23,8 +23,9 @@
 
 int main()
 {
-    proba *dziennik_prob = NULL;
-     int operacja;
+    wezel *dziennik_prob = NULL;
+    int liczba_prob_w_dzienniku = 0;
+    int operacja;
     do
     {
         operacja = wybor_operacji_menu();
@@ -35,9 +36,10 @@ int main()
             break;
         case 1: 
         czyszczenie_bufora();
-        dziennik_prob = dodawanie_proby(dziennik_prob);           
+        dziennik_prob = dodawanie_proby(dziennik_prob,&liczba_prob_w_dzienniku);           
             break;
         case 2:
+        wyswietl_dziennik(dziennik_prob,liczba_prob_w_dzienniku);
             break;
         case 3:
             break;

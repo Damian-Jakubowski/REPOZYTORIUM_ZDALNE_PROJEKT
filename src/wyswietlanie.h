@@ -12,4 +12,9 @@ void menu(void);
 
 int wybor_operacji_menu(void);
 
+/*WYŚWIETLA ZAWARTOŚĆ LISTY JEDNOKIERUNKOWEJ. ZWRACA 0 W PRZYPADKU PUSTEJ LISTY LUB 1 GDY UDAŁO SIĘ 
+WYŚWIETLIĆ ELEMENTY. PRZYJUMJE ARGUMENT (LICZBA_PRÓB) KTÓRY PRZECHOWUJE LICZBE ELEMNTÓW NA LIŚCIE */
+
+int wyswietl_dziennik(wezel* dziennik,int liczba_prob);
+
 #endif
