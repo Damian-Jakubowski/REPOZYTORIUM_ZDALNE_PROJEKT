@@ -71,7 +71,7 @@ int main()
                 zmiana_nazwy_odcinka_testowego(dziennik_prob);
                 break;
             case 3:
-                //funkcja dodaj pomiar
+                dziennik_prob = dodaj_pomiar(dziennik_prob);
                 break;
             default:
                 printf("\nPodano nieprawidlowy typ danych!\n");
@@ -119,6 +119,3 @@ int main()
 
 
 /*-----------------FUNCKJA EDYTUJĄCA----------------*/
-
-
-

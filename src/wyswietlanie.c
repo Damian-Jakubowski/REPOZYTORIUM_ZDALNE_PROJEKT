@@ -72,6 +72,11 @@ int wyswietl_dziennik(const wezel* dziennik,int liczba_prob)
                 printf("Pomiary: ");
                 for(int i = 0;i < element_listy->dane_proby.liczba_pomiarow; i++)
                 {
+                    if(i != element_listy->dane_proby.liczba_pomiarow - 1)
+                    {
+                        printf("%d,",element_listy->dane_proby.pomiary[i]);
+                        continue;
+                    }
                     printf("%d",element_listy->dane_proby.pomiary[i]);
                 }
                 printf("\n");

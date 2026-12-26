@@ -125,3 +125,71 @@ int zmiana_nazwy_odcinka_testowego(wezel* dziennik)
     printf("\nNie odnaleziono proby o wskazanym numerze! {%d}\n",numer);
     return 0;
 }
+
+wezel* dodaj_pomiar(wezel* dziennik)
+{
+    int numer = pobranie_numeru_proby();
+    wezel* element_listy;
+    int licznik = 0;
+    for(element_listy = dziennik;element_listy != NULL;element_listy = element_listy->next)
+    {
+        if(element_listy->dane_proby.numer_proby != numer)
+        {
+            continue;
+        }
+        licznik += 1;
+        break;
+    }
+    if(licznik == 1)
+    {
+        int ilosc;
+        ilosc = pobranie_ilosci_pomiarow();
+        int tablica_z_pomiarami[ilosc];
+        int numer_nowego_elementu = element_listy->dane_proby.liczba_pomiarow + 1;
+        for (int i=0;i<ilosc;i++)
+        {
+            int pomiar;
+            int poprawny_pomiar;
+            do
+            {
+                printf("\nPodaj pomiar numer %d {wartosc z zakresu 0-100}:",numer_nowego_elementu+i);
+                poprawny_pomiar = scanf("%d",&pomiar);
+                if (!(sprawdzenie_poprawnego_wczytania_wartosci(poprawny_pomiar)))
+                {
+                    printf("\nWprowadzono niepoprawny typ danych!\n");
+                    czyszczenie_bufora();
+                    continue;
+                }
+                else
+                {
+                    if(pomiar < MINIMALNY_PROCENT_NALADOWANIA_AKUMULATORA || MAKSYMALNY_PROCENT_NALADOWANIA_AKUMULATORA < pomiar)
+                    {
+                        printf("\nWprowadzono wartosc spoza zakresu 1-100!\n");
+                    }
+                    else
+                    {
+                        tablica_z_pomiarami[i] = pomiar;
+                        break;
+                    }
+                }
+            }
+            while(1);
+        }
+        size_t ilosc_elementow = (size_t) element_listy->dane_proby.liczba_pomiarow + (size_t) ilosc;
+        int* tmyczasowa_tablica = realloc(element_listy->dane_proby.pomiary,ilosc_elementow*sizeof(int));
+        if(!tmyczasowa_tablica)
+        {
+            printf("\nBlad alokacji pamieci!\n");
+            return dziennik;
+        }
+        element_listy->dane_proby.pomiary = tmyczasowa_tablica;
+        for(int i=0 ;i<ilosc ; i++)
+        {
+            element_listy->dane_proby.pomiary[element_listy->dane_proby.liczba_pomiarow] = tablica_z_pomiarami[i];
+            element_listy->dane_proby.liczba_pomiarow += 1;
+        }
+        return dziennik;
+    }
+    printf("\nNie odnaleziono proby o wskazanym numerze! {%d}\n",numer);
+    return dziennik;
+}

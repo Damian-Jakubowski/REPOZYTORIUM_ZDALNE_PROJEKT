@@ -31,6 +31,11 @@ int wyszukaj_po_numerze_proby(const wezel* dziennik)
                 printf("Pomiary: ");
                 for(int i = 0;i < element_listy->dane_proby.liczba_pomiarow; i++)
                 {
+                    if(i != element_listy->dane_proby.liczba_pomiarow - 1)
+                    {
+                        printf("%d,",element_listy->dane_proby.pomiary[i]);
+                        continue;
+                    }
                     printf("%d",element_listy->dane_proby.pomiary[i]);
                 }
                 printf("\n");

@@ -15,6 +15,8 @@ wezel* zwolnij_dziennik(wezel* dziennik)
     while(adres_elementu_listy != NULL)
     {
         wezel* adres_nastepnego_elementu_listy = adres_elementu_listy->next;
+        free(adres_elementu_listy->dane_proby.pomiary);
+        adres_elementu_listy->dane_proby.pomiary = NULL;
         free(adres_elementu_listy);
         adres_elementu_listy = adres_nastepnego_elementu_listy;
     }
@@ -58,6 +60,35 @@ int pobranie_numeru_proby(void)
             else
             {
                 return numer;
+            }
+        }
+    }
+    while(1);
+}
+
+int pobranie_ilosci_pomiarow(void)
+{
+    int ilosc;
+    int poprawna_ilosc;
+    do
+    {
+        printf("\nPodaj ilosc pomiarow jaka chcesz wprowadzic:");
+        poprawna_ilosc = scanf("%d",&ilosc);
+        if (!(sprawdzenie_poprawnego_wczytania_wartosci(poprawna_ilosc)))
+        {
+            printf("\nWprowadzono niepoprawny typ danych!\n");
+            czyszczenie_bufora();
+            continue;
+        }
+        else
+        {
+            if(ilosc < 1)
+            {
+                printf("\nIlosc wprowadzanych pomiarow musi wynosic minumim 1!\n");
+            }
+            else
+            {
+                return ilosc;
             }
         }
     }

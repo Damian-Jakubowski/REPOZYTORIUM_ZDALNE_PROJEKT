@@ -23,8 +23,8 @@
 typedef struct proba
 {
     int numer_proby; /* UNIKALNY NUMER IDENTYFIKACJI PRÓBY */
-    char nazwa_lazika[61]; /* NAZWA ŁAŹIKA 60 ZNAKOW + ZNAK KOŃCA NAPISU */
-    char nazwa_odcinka_testowego[81]; /* NAZWA ODCINKA TESTOWEGO 80 ZNAKÓW + ZNAK KOŃCA NAPISU */
+    char nazwa_lazika[MAKSYMALNA_DLUGOSC_NAZWY_LAZIKA]; /* NAZWA ŁAŹIKA 60 ZNAKOW + ZNAK KOŃCA NAPISU */
+    char nazwa_odcinka_testowego[MAKSYMALNA_DLUGOSC_NAZWY_ODCINKA_TESTOWEGO]; /* NAZWA ODCINKA TESTOWEGO 80 ZNAKÓW + ZNAK KOŃCA NAPISU */
     int *pomiary; /* WSKAŹNIK NA DYNAMICZNĄ TABLICĘ Z POMIARAMI */
     int liczba_pomiarow; /* ILOŚĆ POMIARÓW W DYNAMICZNEJ TABLICY */
 }proba;
