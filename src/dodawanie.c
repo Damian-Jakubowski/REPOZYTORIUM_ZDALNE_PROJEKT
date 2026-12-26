@@ -4,7 +4,7 @@ void pobranie_nazwy_lazika(char *nazwa_lazika)
 {
     do
     {
-        char nazwa_lazika_tab[61];
+        char nazwa_lazika_tab[MAKSYMALNA_DLUGOSC_NAZWY_LAZIKA];
         int wczytanie_wartosci;
         int ostatni_wczytany_znak;
         nazwa_lazika_tab[0] = '\0';
@@ -34,7 +34,7 @@ void pobranie_nazwy_lazika(char *nazwa_lazika)
 
 void pobranie_nazwy_odcinka_testowego(char *nazwa_odcinka)
 {
-    char nazwa_odcinka_tab[81];
+    char nazwa_odcinka_tab[MAKSYMALNA_DLUGOSC_NAZWY_ODCINKA_TESTOWEGO];
     nazwa_odcinka_tab[0] = '\0';
     int wczytanie_wartosci;
     int ostatni_wczytany_znak;
@@ -95,7 +95,7 @@ wezel* dodawanie_proby(wezel* dziennik,int* liczba_prob)
     *liczba_prob += 1;
     if(czy_dziennik_jest_pusty(dziennik))
     {
-        printf("\nPomyslnie dodano nowa probe i przydzielono jej numer id: %d\n",nowa_proba->dane_proby.numer_proby);
+        printf("\nPomyslnie dodano nowa probe i przydzielono jej numer: %d\n",nowa_proba->dane_proby.numer_proby);
         return nowa_proba;
     }
     wezel* element_listy = NULL;
@@ -104,6 +104,8 @@ wezel* dodawanie_proby(wezel* dziennik,int* liczba_prob)
         continue;
     }
     element_listy->next = nowa_proba;
-    printf("\nPomyslnie dodano nowa probe i przydzielono jej numer id: %d\n",nowa_proba->dane_proby.numer_proby);
+    printf("\nPomyslnie dodano nowa probe i przydzielono jej numer: %d\n",nowa_proba->dane_proby.numer_proby);
     return dziennik;
 } 
+
+

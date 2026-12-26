@@ -16,7 +16,7 @@ int wyszukaj_po_numerze_proby(const wezel* dziennik)
         {
             continue;
         }
-        printf("\n========================WYNIKI WYSZUKIWANIA========================");
+        printf("\n=======================!WYNIKI WYSZUKIWANIA!=======================");
         printf("\n-------------------------------------------------------------------\n\n");
             printf("Numer proby: %d\n",element_listy->dane_proby.numer_proby);
             printf("Nazwa lazika: %s\n",element_listy->dane_proby.nazwa_lazika);

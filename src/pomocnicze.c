@@ -41,7 +41,7 @@ int pobranie_numeru_proby(void)
     int poprawny_numer;
     do
     {
-        printf("\nPodaj numer proby ktora chcesz wyswietlic:");
+        printf("\nPodaj numer proby:");
         poprawny_numer = scanf("%d",&numer);
         if (!(sprawdzenie_poprawnego_wczytania_wartosci(poprawny_numer)))
         {
